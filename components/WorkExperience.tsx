@@ -35,6 +35,7 @@ export default function WorkExperience({ experiences }: Readonly<Props>) {
     <SectionFrame id="experience">
       <SectionHeading
         eyebrow="Experience"
+        index="03"
         title="I’ve led delivery across products, systems, and cross-functional teams."
         description="The thread through my work is the same: reduce friction, improve clarity, and make the operating model more durable than any one project."
       />

@@ -15,6 +15,7 @@ export default function ModelomicsSection({ modelomics }: Readonly<Props>) {
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <SectionHeading
           eyebrow="Modelomics"
+          index="02"
           title={modelomics.title}
           description={modelomics.summary}
         />

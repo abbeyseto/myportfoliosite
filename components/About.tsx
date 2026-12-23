@@ -36,6 +36,7 @@ export default function About({ pageInfo }: Readonly<Props>) {
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <SectionHeading
           eyebrow="About"
+          index="01"
           title="I build systems that make product teams faster, clearer, and more effective."
           description="My work sits at the intersection of product thinking, delivery, and AI-enabled systems. I like shaping the messy middle: turning goals into workflows, workflows into tools, and tools into measurable momentum."
         />

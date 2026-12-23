@@ -65,6 +65,7 @@ export default function ContactMe({ pageInfo }: Readonly<Props>) {
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <SectionHeading
           eyebrow="Contact"
+          index="07"
           title="If you need a sharper product story, let’s build it."
           description="Email is the best way to reach me. I’m open to product, systems, strategy, and AI-enabled work where clarity and execution both matter."
         />

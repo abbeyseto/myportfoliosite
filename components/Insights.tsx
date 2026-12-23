@@ -18,6 +18,7 @@ export default function Insights({
     <SectionFrame id="insights">
       <SectionHeading
         eyebrow="Signal"
+        index="06"
         title="Testimonials and writing help the site sound like a real body of work."
         description="This section adds proof from other people and a place for your thinking to live publicly. It gives the portfolio more voice, not just visuals."
       />

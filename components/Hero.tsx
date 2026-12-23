@@ -4,7 +4,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import type { PageInfo, WhatIDo } from "../typings";
 import { urlFor } from "../sanity";
-import BackgroundCircles from "./BackgroundCircles";
 
 type Props = {
   pageInfo: PageInfo;
@@ -15,95 +14,122 @@ const navItems = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Aura", href: "/aura" },
   { label: "Modelomics", href: "/modelomics" },
 ];
 
 export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
   const portraitUrl = pageInfo.heroImage ? urlFor(pageInfo.heroImage).url() : "";
-  const spotlightItems = whatIDo.slice(0, 3);
-  const heroSummary =
-    "I build scalable digital platforms, AI-powered systems, and product infrastructure that help teams move from idea to execution with less friction.";
+  const spotlight = whatIDo.slice(0, 3).map((item) => item.title);
 
   return (
-    <section className="theme-dark-surface relative min-h-[calc(100vh-4.5rem)] overflow-hidden bg-black px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
-      <BackgroundCircles />
-
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-8rem)] max-w-7xl flex-col items-center justify-center text-center">
+    <section className="pf-hero">
+      <div className="pf-hero-inner">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-4xl"
+          transition={{ duration: 0.85, ease: "easeOut" }}
         >
-          <p className="text-[0.72rem] uppercase tracking-[0.7em] text-stone-400 sm:text-sm">
-            {pageInfo.role}
-          </p>
-          <div className="mx-auto mt-8 flex items-center justify-center">
-            <div className="relative h-28 w-28 rounded-full border border-white/15 bg-white/5 p-2 shadow-[0_0_60px_rgba(111,159,152,0.22)] sm:h-32 sm:w-32">
-              {portraitUrl ? (
-                <Image
-                  src={portraitUrl}
-                  alt={`${pageInfo.name} portrait`}
-                  fill
-                  sizes="128px"
-                  className="rounded-full object-cover"
-                  priority
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center rounded-full bg-white/8 text-sm text-stone-300">
-                  {pageInfo.name}
-                </div>
-              )}
-            </div>
-          </div>
+          <p className="pf-eyebrow">{pageInfo.role}</p>
 
-          <h1 className="mx-auto mt-10 max-w-5xl text-4xl font-semibold leading-[0.96] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            I build product systems that hold up under real use.
+          <h1 className="pf-display">
+            I build product systems that hold up under <em>real use</em>.
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-stone-300 sm:text-base">
-            {heroSummary}
+          <p className="pf-lede">
+            Scalable platforms, AI-powered systems and the product
+            infrastructure around them, so teams move from idea to execution
+            with less friction and fewer surprises.
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/aura"
-              className="rounded-full bg-[#cc343d] px-6 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-white transition hover:bg-[#b32a33]"
-            >
-              See Aura
+          <div className="pf-actions">
+            <Link href="#projects" className="pf-btn pf-btn-solid">
+              See the work
             </Link>
-            <Link
-              href="#contact"
-              className="rounded-full border border-white/25 px-6 py-3 text-[0.72rem] uppercase tracking-[0.3em] text-stone-200 transition hover:border-white/60 hover:text-white"
-            >
+            <Link href="/aura" className="pf-btn pf-btn-line">
+              Aura, my product
+            </Link>
+            <Link href="#contact" className="pf-btn pf-btn-line">
               Get in touch
             </Link>
           </div>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2">
-            {navItems.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="text-[0.68rem] uppercase tracking-[0.32em] text-stone-400 transition hover:text-white"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
         </motion.div>
 
-        {spotlightItems.length > 0 ? (
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[0.68rem] uppercase tracking-[0.32em] text-stone-400">
-            {spotlightItems.map((item, index) => (
-              <React.Fragment key={item._id}>
-                {index > 0 ? <span className="text-stone-600">•</span> : null}
-                <span>{item.title}</span>
-              </React.Fragment>
-            ))}
+        <motion.aside
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: "easeOut", delay: 0.12 }}
+          className="pf-portrait"
+        >
+          <div className="pf-portrait-frame">
+            {portraitUrl ? (
+              <Image
+                src={portraitUrl}
+                alt={`${pageInfo.name} portrait`}
+                fill
+                sizes="(max-width: 900px) 100vw, 30vw"
+                className="object-cover"
+                priority
+              />
+            ) : (
+              <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
+                <span
+                  aria-hidden
+                  className="flex h-20 w-20 items-center justify-center rounded-full border border-white/15 bg-white/5 text-2xl font-semibold tracking-tight text-white/80"
+                >
+                  {pageInfo.name
+                    .split(" ")
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((part) => part[0])
+                    .join("")}
+                </span>
+                <span className="text-sm font-medium text-white/70">
+                  {pageInfo.name}
+                </span>
+                <span className="text-[0.6rem] uppercase tracking-[0.32em] text-white/35">
+                  {pageInfo.role}
+                </span>
+              </div>
+            )}
           </div>
-        ) : null}
+
+          <dl className="pf-portrait-meta">
+            <div>
+              <dt>Based in</dt>
+              <dd>{pageInfo.address || "Lagos, Nigeria"}</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Product systems · AI</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd>{pageInfo.email || "adenleabbey@gmail.com"}</dd>
+            </div>
+          </dl>
+        </motion.aside>
+      </div>
+
+      <div className="pf-strip">
+        <div className="pf-strip-inner">
+          {spotlight.length > 0 ? (
+            spotlight.map((title) => (
+              <span key={title} className="pf-strip-item">
+                <strong>{title}</strong>
+              </span>
+            ))
+          ) : (
+            <span className="pf-strip-item">
+              <strong>Product systems</strong>
+            </span>
+          )}
+          <span className="pf-strip-item">
+            Currently building <strong>Aura</strong>
+          </span>
+          <span className="pf-strip-item">
+            <strong>Open</strong> to product engineering work
+          </span>
+        </div>
       </div>
     </section>
   );

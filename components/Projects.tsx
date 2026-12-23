@@ -18,6 +18,7 @@ export default function Projects({ projects }: Readonly<Props>) {
     <SectionFrame id="projects">
       <SectionHeading
         eyebrow="Projects"
+        index="05"
         title="Selected work that shows how I think, not just what I ship."
         description="Each project should tell a story: what problem was being solved, what leverage was created, and what the system now makes possible."
       />

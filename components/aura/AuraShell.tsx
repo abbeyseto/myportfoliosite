@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -42,21 +43,25 @@ export default function AuraShell({
         <title>{`${title} · Aura`}</title>
         <meta name="description" content={description} />
         <meta name="theme-color" content="#221039" />
-        <link rel="icon" href="/favicon-32x32.png" sizes="32x32" />
+        <link rel="icon" href="/aura-icon.png" sizes="any" />
+        <link rel="apple-touch-icon" href="/aura-icon.png" />
         <meta property="og:title" content={`${title} · Aura`} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content="/aura-icon.png" />
       </Head>
 
       <header className="sticky top-0 z-40 border-b border-[#e4dcee] bg-[#faf8fc]/90 backdrop-blur">
         <div className="aura-wrap flex h-16 items-center justify-between gap-4">
           <Link href={href("/")} className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#432078] text-sm font-bold text-white"
-            >
-              A
-            </span>
+            <Image
+              src="/aura-logo.png"
+              alt="Aura"
+              width={34}
+              height={34}
+              className="h-[34px] w-[34px] object-contain"
+              priority
+            />
             <span className="text-[1.05rem] font-bold tracking-tight text-[#221039]">
               Aura
             </span>
@@ -89,7 +94,16 @@ export default function AuraShell({
       <footer className="mt-24 border-t border-[#e4dcee] bg-[#f4eff9]">
         <div className="aura-wrap flex flex-col gap-6 py-12 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
-            <p className="text-base font-bold text-[#221039]">Aura</p>
+            <div className="flex items-center gap-2.5">
+              <Image
+                src="/aura-logo.png"
+                alt=""
+                width={28}
+                height={28}
+                className="h-7 w-7 object-contain"
+              />
+              <p className="text-base font-bold text-[#221039]">Aura</p>
+            </div>
             <p className="mt-2 text-sm leading-relaxed text-[#665a73]">
               The place your intentions survive until you keep them. Offline
               first, private by default, built by Adenle Abiodun.

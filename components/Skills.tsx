@@ -15,6 +15,7 @@ export default function Skills({ skills }: Readonly<Props>) {
     <SectionFrame id="skills">
       <SectionHeading
         eyebrow="Skills"
+        index="04"
         title="A compact stack, selected for leverage."
         description="I’m not trying to collect tools. I care about the handful that help me build better systems, communicate more clearly, and move from idea to shipped work with less waste."
       />
