@@ -10,6 +10,7 @@ import Insights from "../components/Insights";
 import ContactMe from "../components/ContactMe";
 import InfiniteScrollLogos from "../components/ScrollingLogo";
 import ModelomicsSection from "../components/Modelomics";
+import AuraSection from "../components/Aura";
 import PortfolioRail from "../components/PortfolioRail";
 import BackToTop from "../components/BackToTop";
 import { fetchHomeContent } from "../lib/cms";
@@ -60,6 +61,7 @@ export default function Home({
         <div>
           <About pageInfo={content.pageInfo} />
           <ModelomicsSection modelomics={content.modelomics} />
+          <AuraSection />
           <WorkExperience experiences={content.experiences} />
           <Skills skills={content.skills} />
           <Projects projects={content.projects} />

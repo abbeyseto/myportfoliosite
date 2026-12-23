@@ -9,6 +9,7 @@ const SECTIONS = [
   { num: "05", label: "Projects", href: "#projects" },
   { num: "06", label: "Insights", href: "#insights" },
   { num: "07", label: "Contact", href: "#contact" },
+  { num: "08", label: "Aura", href: "#aura" },
 ];
 
 export default function PortfolioRail() {
