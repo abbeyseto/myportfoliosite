@@ -28,7 +28,7 @@ export default function AuraHome() {
     <AuraShell
       title="Your intentions, kept"
       description="Aura is an offline-first planner that makes your intentions survive until you keep them. Capture in seconds, get reminders that arrive, and keep your data on your device."
-      current="/aura"
+      current="/"
     >
       <section className="aura-hero">
         <div className="aura-wrap py-20 sm:py-28">

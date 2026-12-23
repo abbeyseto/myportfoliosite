@@ -21,13 +21,14 @@ export function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Already inside the Aura tree, or a framework asset: leave it alone.
-  if (
-    pathname === "/aura" ||
-    pathname.startsWith("/aura/") ||
-    pathname.startsWith("/_next") ||
-    pathname.startsWith("/api")
-  ) {
+  // Canonicalise the prefixed form so one page has one address on the subdomain.
+  if (pathname === "/aura" || pathname.startsWith("/aura/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.replace(/^\/aura/, "") || "/";
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (pathname.startsWith("/_next") || pathname.startsWith("/api")) {
     return NextResponse.next();
   }
 

@@ -8,7 +8,7 @@ export default function AuraPrivacy() {
     <AuraShell
       title="Privacy policy"
       description="How Aura handles your data: local-first storage, optional sync, and AI requests only when you ask for them."
-      current="/aura/privacy"
+      current="/privacy"
     >
       <div className="aura-wrap max-w-3xl py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#665a73]">

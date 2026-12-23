@@ -1,13 +1,15 @@
 import Head from "next/head";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 const NAV = [
-  { href: "/aura", label: "Overview" },
-  { href: "/aura/privacy", label: "Privacy" },
-  { href: "/aura/terms", label: "Terms" },
-  { href: "/aura/data-deletion", label: "Delete data" },
+  { path: "/", label: "Overview" },
+  { path: "/privacy", label: "Privacy" },
+  { path: "/terms", label: "Terms" },
+  { path: "/data-deletion", label: "Delete data" },
 ];
+
+const AURA_HOSTS = new Set(["aura.adenleabiodun.com", "aura.localhost"]);
 
 type Props = {
   title: string;
@@ -22,6 +24,18 @@ export default function AuraShell({
   current,
   children,
 }: Props) {
+  // On the Aura subdomain the middleware rewrites /privacy to /aura/privacy, so
+  // links must drop the prefix or the URL bar would show /aura/privacy. On the
+  // apex the prefix is required. Server render assumes the apex form and the
+  // client corrects it after mount, which keeps hydration stable.
+  const [base, setBase] = useState("/aura");
+
+  useEffect(() => {
+    if (AURA_HOSTS.has(window.location.hostname.toLowerCase())) setBase("");
+  }, []);
+
+  const href = (path: string) => (path === "/" ? base || "/" : `${base}${path}`);
+
   return (
     <div className="aura-shell min-h-screen">
       <Head>
@@ -36,7 +50,7 @@ export default function AuraShell({
 
       <header className="sticky top-0 z-40 border-b border-[#e4dcee] bg-[#faf8fc]/90 backdrop-blur">
         <div className="aura-wrap flex h-16 items-center justify-between gap-4">
-          <Link href="/aura" className="flex items-center gap-2.5">
+          <Link href={href("/")} className="flex items-center gap-2.5">
             <span
               aria-hidden
               className="flex h-8 w-8 items-center justify-center rounded-full bg-[#432078] text-sm font-bold text-white"
@@ -50,11 +64,11 @@ export default function AuraShell({
 
           <nav className="flex items-center gap-1 overflow-x-auto">
             {NAV.map((item) => {
-              const active = current === item.href;
+              const active = current === item.path;
               return (
                 <Link
-                  key={item.href}
-                  href={item.href}
+                  key={item.path}
+                  href={href(item.path)}
                   aria-current={active ? "page" : undefined}
                   className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition ${
                     active
@@ -82,14 +96,14 @@ export default function AuraShell({
             </p>
           </div>
           <div className="flex flex-col gap-2 text-sm">
-            <Link href="/aura/privacy" className="text-[#432078] hover:underline">
+            <Link href={href("/privacy")} className="text-[#432078] hover:underline">
               Privacy policy
             </Link>
-            <Link href="/aura/terms" className="text-[#432078] hover:underline">
+            <Link href={href("/terms")} className="text-[#432078] hover:underline">
               Terms of service
             </Link>
             <Link
-              href="/aura/data-deletion"
+              href={href("/data-deletion")}
               className="text-[#432078] hover:underline"
             >
               Delete your data

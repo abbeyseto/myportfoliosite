@@ -25,7 +25,7 @@ export default function AuraDataDeletion() {
     <AuraShell
       title="Delete your data"
       description="How to delete your Aura planner data, locally and from sync, and how to request deletion by email."
-      current="/aura/data-deletion"
+      current="/data-deletion"
     >
       <div className="aura-wrap max-w-3xl py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#665a73]">

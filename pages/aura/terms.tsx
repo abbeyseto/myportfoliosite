@@ -8,7 +8,7 @@ export default function AuraTerms() {
     <AuraShell
       title="Terms of service"
       description="The terms that apply when you use the Aura application and this website."
-      current="/aura/terms"
+      current="/terms"
     >
       <div className="aura-wrap max-w-3xl py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#665a73]">
