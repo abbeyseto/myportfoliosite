@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
@@ -27,9 +28,17 @@ export default function Header({ socials }: Readonly<Props>) {
         >
           <Link
             href="/"
-            className="hidden text-[0.68rem] uppercase tracking-[0.45em] text-[color:var(--page-muted)] transition hover:text-[color:var(--page-fg)] sm:inline-flex"
+            className="inline-flex items-center gap-2.5 text-[0.68rem] uppercase tracking-[0.45em] text-[color:var(--page-muted)] transition hover:text-[color:var(--page-fg)]"
           >
-            Abiodun
+            <Image
+              src="/logo.svg"
+              alt=""
+              width={30}
+              height={30}
+              className="h-[30px] w-[30px] rounded-[8px]"
+              priority
+            />
+            <span className="hidden sm:inline">Abiodun</span>
           </Link>
           {uniqueSocials.map((social) => (
             <SocialIcon

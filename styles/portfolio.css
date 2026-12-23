@@ -108,6 +108,17 @@
   color: #f7f5f1;
 }
 
+/* The hero band follows the theme, or light mode would leave a dark slab under
+   a white header and the metrics strip would render dark-on-dark. */
+html[data-theme="light"] .pf-hero {
+  background:
+    radial-gradient(80% 60% at 88% 8%, rgba(111, 159, 152, 0.13), transparent 62%),
+    radial-gradient(70% 60% at 4% 0%, rgba(197, 141, 42, 0.09), transparent 58%),
+    #ffffff;
+  color: #121214;
+  border-bottom: 1px solid var(--pf-rule);
+}
+
 .pf-hero-inner {
   display: grid;
   gap: 3rem;
@@ -200,6 +211,20 @@
 .pf-btn-line {
   border: 1px solid rgba(247, 245, 241, 0.24);
   color: rgba(247, 245, 241, 0.86);
+}
+
+/* Light mode: the hero is white, so the copy and ghost buttons need dark ink. */
+html[data-theme="light"] .pf-eyebrow {
+  color: rgba(18, 18, 20, 0.6);
+}
+
+html[data-theme="light"] .pf-lede {
+  color: rgba(18, 18, 20, 0.74);
+}
+
+html[data-theme="light"] .pf-btn-line {
+  border-color: rgba(18, 18, 20, 0.22);
+  color: rgba(18, 18, 20, 0.86);
 }
 
 .pf-btn-line:hover {
