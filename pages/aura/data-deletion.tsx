@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AuraShell from "../../components/aura/AuraShell";
+import { auraBaseFromHost, auraHref } from "../../lib/auraBase";
 
 const STEPS = [
   {
@@ -20,12 +21,13 @@ const STEPS = [
   },
 ];
 
-export default function AuraDataDeletion() {
+export default function AuraDataDeletion({ base }: { base: string }) {
   return (
     <AuraShell
       title="Delete your data"
       description="How to delete your Aura planner data, locally and from sync, and how to request deletion by email."
       current="/data-deletion"
+      base={base}
     >
       <div className="aura-wrap max-w-3xl py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#665a73]">
@@ -94,10 +96,18 @@ export default function AuraDataDeletion() {
           <p>
             Email <a href="mailto:adenleabbey@gmail.com">adenleabbey@gmail.com</a>{" "}
             and you will get a reply. See also the{" "}
-            <Link href="/aura/privacy">privacy policy</Link>.
+            <Link href={auraHref(base, "/privacy")}>privacy policy</Link>.
           </p>
         </div>
       </div>
     </AuraShell>
   );
+}
+
+export async function getServerSideProps({
+  req,
+}: {
+  req: { headers: { host?: string } };
+}) {
+  return { props: { base: auraBaseFromHost(req.headers.host) } };
 }

@@ -1,7 +1,8 @@
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { auraHref } from "../../lib/auraBase";
 
 const NAV = [
   { path: "/", label: "Overview" },
@@ -10,12 +11,12 @@ const NAV = [
   { path: "/data-deletion", label: "Delete data" },
 ];
 
-const AURA_HOSTS = new Set(["aura.adenleabiodun.com", "aura.localhost"]);
-
 type Props = {
   title: string;
   description: string;
   current?: string;
+  /** "" on the Aura subdomain, "/aura" on the apex. Resolved per request. */
+  base: string;
   children: ReactNode;
 };
 
@@ -23,19 +24,10 @@ export default function AuraShell({
   title,
   description,
   current,
+  base,
   children,
 }: Props) {
-  // On the Aura subdomain the middleware rewrites /privacy to /aura/privacy, so
-  // links must drop the prefix or the URL bar would show /aura/privacy. On the
-  // apex the prefix is required. Server render assumes the apex form and the
-  // client corrects it after mount, which keeps hydration stable.
-  const [base, setBase] = useState("/aura");
-
-  useEffect(() => {
-    if (AURA_HOSTS.has(window.location.hostname.toLowerCase())) setBase("");
-  }, []);
-
-  const href = (path: string) => (path === "/" ? base || "/" : `${base}${path}`);
+  const href = (path: string) => auraHref(base, path);
 
   return (
     <div className="aura-shell min-h-screen">

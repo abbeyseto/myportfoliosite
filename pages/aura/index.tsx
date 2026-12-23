@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AuraShell from "../../components/aura/AuraShell";
+import { auraBaseFromHost, auraHref } from "../../lib/auraBase";
 
 const PILLARS = [
   {
@@ -23,12 +24,13 @@ const HONESTY = [
   "No advertising, and no analytics or crash reporting in the app.",
 ];
 
-export default function AuraHome() {
+export default function AuraHome({ base }: { base: string }) {
   return (
     <AuraShell
       title="Your intentions, kept"
       description="Aura is an offline-first planner that makes your intentions survive until you keep them. Capture in seconds, get reminders that arrive, and keep your data on your device."
       current="/"
+      base={base}
     >
       <section className="aura-hero">
         <div className="aura-wrap py-20 sm:py-28">
@@ -48,7 +50,7 @@ export default function AuraHome() {
             >
               Request early access
             </a>
-            <Link className="aura-button-ghost" href="/aura/privacy">
+            <Link className="aura-button-ghost" href={auraHref(base, "/privacy")}>
               Read the privacy policy
             </Link>
           </div>
@@ -130,7 +132,7 @@ export default function AuraHome() {
               </div>
             </dl>
             <Link
-              href="/aura/privacy"
+              href={auraHref(base, "/privacy")}
               className="mt-6 inline-flex text-sm font-semibold text-[#432078] hover:underline"
             >
               Read the full policy →
@@ -159,4 +161,12 @@ export default function AuraHome() {
       </section>
     </AuraShell>
   );
+}
+
+export async function getServerSideProps({
+  req,
+}: {
+  req: { headers: { host?: string } };
+}) {
+  return { props: { base: auraBaseFromHost(req.headers.host) } };
 }

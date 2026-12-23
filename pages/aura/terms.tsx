@@ -1,14 +1,16 @@
 import Link from "next/link";
 import AuraShell from "../../components/aura/AuraShell";
+import { auraBaseFromHost, auraHref } from "../../lib/auraBase";
 
 const EFFECTIVE = "23 December 2026";
 
-export default function AuraTerms() {
+export default function AuraTerms({ base }: { base: string }) {
   return (
     <AuraShell
       title="Terms of service"
       description="The terms that apply when you use the Aura application and this website."
       current="/terms"
+      base={base}
     >
       <div className="aura-wrap max-w-3xl py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#665a73]">
@@ -134,11 +136,19 @@ export default function AuraTerms() {
             <a href="mailto:adenleabbey@gmail.com">adenleabbey@gmail.com</a>
           </p>
           <p>
-            See also the <Link href="/aura/privacy">privacy policy</Link> and the{" "}
-            <Link href="/aura/data-deletion">data deletion page</Link>.
+            See also the <Link href={auraHref(base, "/privacy")}>privacy policy</Link> and the{" "}
+            <Link href={auraHref(base, "/data-deletion")}>data deletion page</Link>.
           </p>
         </div>
       </div>
     </AuraShell>
   );
+}
+
+export async function getServerSideProps({
+  req,
+}: {
+  req: { headers: { host?: string } };
+}) {
+  return { props: { base: auraBaseFromHost(req.headers.host) } };
 }

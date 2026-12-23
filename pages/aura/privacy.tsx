@@ -1,14 +1,16 @@
 import Link from "next/link";
 import AuraShell from "../../components/aura/AuraShell";
+import { auraBaseFromHost, auraHref } from "../../lib/auraBase";
 
 const EFFECTIVE = "23 December 2026";
 
-export default function AuraPrivacy() {
+export default function AuraPrivacy({ base }: { base: string }) {
   return (
     <AuraShell
       title="Privacy policy"
       description="How Aura handles your data: local-first storage, optional sync, and AI requests only when you ask for them."
       current="/privacy"
+      base={base}
     >
       <div className="aura-wrap max-w-3xl py-16">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#665a73]">
@@ -115,7 +117,7 @@ export default function AuraPrivacy() {
             Data on your device stays until you delete it or uninstall the app.
             Data in Firestore stays until you delete it, and you can do that
             yourself from Sync &amp; recovery or by following the steps on the{" "}
-            <Link href="/aura/data-deletion">data deletion page</Link>.
+            <Link href={auraHref(base, "/data-deletion")}>data deletion page</Link>.
           </p>
 
           <h2>7. Your rights</h2>
@@ -125,7 +127,7 @@ export default function AuraPrivacy() {
             processing. Because Aura keeps your planner on your device, you can
             exercise most of these directly: export from the app, or delete the
             data and uninstall. For anything held in Firestore, use the{" "}
-            <Link href="/aura/data-deletion">data deletion page</Link> or email
+            <Link href={auraHref(base, "/data-deletion")}>data deletion page</Link> or email
             the address above and a request will be actioned within 30 days.
           </p>
 
@@ -159,4 +161,12 @@ export default function AuraPrivacy() {
       </div>
     </AuraShell>
   );
+}
+
+export async function getServerSideProps({
+  req,
+}: {
+  req: { headers: { host?: string } };
+}) {
+  return { props: { base: auraBaseFromHost(req.headers.host) } };
 }
