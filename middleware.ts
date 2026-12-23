@@ -32,6 +32,12 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Static files in /public must not be rewritten, or /aura-logo.png would
+  // become /aura/aura-logo.png and 404.
+  if (/\.[a-zA-Z0-9]+$/.test(pathname)) {
+    return NextResponse.next();
+  }
+
   const url = request.nextUrl.clone();
   url.pathname = pathname === "/" ? "/aura" : `/aura${pathname}`;
   return NextResponse.rewrite(url);
