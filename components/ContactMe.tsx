@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faLocationPin } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faGlobe } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import type { PageInfo } from "../typings";
 import { sendEmail } from "../utils";
@@ -73,7 +73,7 @@ export default function ContactMe({ pageInfo }: Readonly<Props>) {
         <div className="surface-card rounded-[2rem] p-6 backdrop-blur-sm">
           <div className="grid gap-4 sm:grid-cols-2">
             <ContactRow icon={faEnvelope} label="Email" value={pageInfo.email} href={`mailto:${pageInfo.email}`} />
-            <ContactRow icon={faLocationPin} label="Location" value={pageInfo.address} />
+            <ContactRow icon={faGlobe} label="Availability" value="Remote, worldwide" />
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-8 grid gap-4">

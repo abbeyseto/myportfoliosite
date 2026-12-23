@@ -95,8 +95,8 @@ export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
 
           <dl className="pf-portrait-meta">
             <div>
-              <dt>Based in</dt>
-              <dd>{pageInfo.address || "Lagos, Nigeria"}</dd>
+              <dt>Working</dt>
+              <dd>Remote, worldwide</dd>
             </div>
             <div>
               <dt>Focus</dt>

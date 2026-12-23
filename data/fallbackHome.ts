@@ -31,7 +31,7 @@ export const fallbackHomeContent: HomeContent = {
     _rev: "",
     _updatedAt: "",
     _type: "pageInfo",
-    address: "Lagos, Nigeria",
+    address: "Remote, worldwide",
     backgroundInformation:
       "I build product systems that connect strategy, operations, and shipping velocity. My work blends technical leadership, product thinking, and AI-enabled workflows so teams can move faster with more clarity.",
     email: "hello@adenleabiodun.com",

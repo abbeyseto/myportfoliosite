@@ -72,9 +72,9 @@ export default function About({ pageInfo }: Readonly<Props>) {
             <div className="flex flex-wrap gap-x-8 gap-y-4 border-t border-white/8 pt-4">
               <div>
                 <p className="text-[0.58rem] uppercase tracking-[0.4em] text-stone-500">
-                  Location
+                  Availability
                 </p>
-                <p className="mt-2 text-sm text-white">{pageInfo.address}</p>
+                <p className="mt-2 text-sm text-white">Remote, worldwide</p>
               </div>
               <div>
                 <p className="text-[0.58rem] uppercase tracking-[0.4em] text-stone-500">
