@@ -7,19 +7,34 @@ import type { NextRequest } from "next/server";
  * aura.adenleabiodun.com/            -> /aura
  * aura.adenleabiodun.com/privacy     -> /aura/privacy
  *
- * The apex domain is untouched, so adenleabiodun.com keeps serving the
- * portfolio exactly as before.
+ * The apex keeps the portfolio, but /aura/* on the apex belongs to the
+ * subdomain, so it is redirected there. That gives Aura one canonical address
+ * while the path form keeps working for existing links and bookmarks.
  */
 const AURA_HOSTS = new Set(["aura.adenleabiodun.com", "aura.localhost"]);
+const APEX_HOSTS = new Set(["adenleabiodun.com", "www.adenleabiodun.com"]);
 
 export function middleware(request: NextRequest) {
   const host = (request.headers.get("host") ?? "")
     .split(":")[0]
     .toLowerCase();
 
-  if (!AURA_HOSTS.has(host)) return NextResponse.next();
-
   const { pathname } = request.nextUrl;
+
+  // Apex /aura/* -> subdomain, so Aura has a single canonical home.
+  if (
+    APEX_HOSTS.has(host) &&
+    (pathname === "/aura" || pathname.startsWith("/aura/"))
+  ) {
+    const url = request.nextUrl.clone();
+    url.protocol = "https:";
+    url.host = "aura.adenleabiodun.com";
+    url.port = "";
+    url.pathname = pathname.replace(/^\/aura/, "") || "/";
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (!AURA_HOSTS.has(host)) return NextResponse.next();
 
   // Canonicalise the prefixed form so one page has one address on the subdomain.
   if (pathname === "/aura" || pathname.startsWith("/aura/")) {
