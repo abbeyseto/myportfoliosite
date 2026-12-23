@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/react";
 import "../styles/globals.css";
+import "../styles/aura.css";
 import type { AppProps } from "next/app";
 import { ThemeProvider } from "../components/ThemeProvider";
 

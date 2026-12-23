@@ -49,6 +49,19 @@ export default function Header({ socials }: Readonly<Props>) {
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             <Link
+              href="/aura"
+              className="hidden text-[0.68rem] uppercase tracking-[0.35em] text-[color:var(--page-muted)] transition hover:text-[color:var(--page-fg)] sm:inline-flex"
+            >
+              Aura
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ x: 24, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+          >
+            <Link
               href="#contact"
               className="inline-flex items-center gap-3 rounded-full border border-[color:var(--border-subtle)] px-4 py-2 text-[0.7rem] font-medium uppercase tracking-[0.35em] text-[color:var(--page-fg)] transition hover:border-[#6f9f98]/80"
             >

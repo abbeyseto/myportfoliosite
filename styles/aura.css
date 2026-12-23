@@ -1,0 +1,140 @@
+/* Aura palette, mirrored from aura_mobile/lib/ui/aura_theme.dart */
+.aura-shell {
+  --aura-violet: #432078;
+  --aura-deep: #221039;
+  --aura-coral: #cc343d;
+  --aura-pale: #f4eff9;
+  --aura-canvas: #faf8fc;
+  --aura-muted: #665a73;
+  --aura-line: #e4dcee;
+
+  background-color: var(--aura-canvas);
+  color: var(--aura-deep);
+}
+
+.aura-wrap {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.aura-hero {
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(204, 52, 61, 0.28), transparent 55%),
+    radial-gradient(90% 80% at 10% 10%, rgba(120, 74, 178, 0.5), transparent 60%),
+    linear-gradient(160deg, #2b1250 0%, var(--aura-deep) 62%, #170a28 100%);
+  color: #f7f2fb;
+}
+
+.aura-card {
+  background: #ffffff;
+  border: 1px solid var(--aura-line);
+  border-radius: 22px;
+}
+
+.aura-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aura-button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: var(--aura-coral);
+  color: #ffffff;
+  padding: 0.85rem 1.6rem;
+  font-weight: 600;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.aura-button-primary:hover {
+  background: #b32a33;
+  transform: translateY(-1px);
+}
+
+.aura-button-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #f7f2fb;
+  padding: 0.85rem 1.6rem;
+  font-weight: 600;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.aura-button-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Long-form legal copy */
+.aura-prose {
+  color: var(--aura-deep);
+  line-height: 1.75;
+}
+
+.aura-prose h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.aura-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.aura-prose p,
+.aura-prose li {
+  color: #3b2a4d;
+  font-size: 0.975rem;
+}
+
+.aura-prose p + p {
+  margin-top: 0.9rem;
+}
+
+.aura-prose ul {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.aura-prose li + li {
+  margin-top: 0.4rem;
+}
+
+.aura-prose a {
+  color: var(--aura-violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.aura-prose strong {
+  color: var(--aura-deep);
+  font-weight: 700;
+}
+
+.aura-rule {
+  height: 1px;
+  background: var(--aura-line);
+}

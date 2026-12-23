@@ -1,0 +1,41 @@
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+
+/**
+ * Serves the Aura site on its own subdomain from this same deployment.
+ *
+ * aura.adenleabiodun.com/            -> /aura
+ * aura.adenleabiodun.com/privacy     -> /aura/privacy
+ *
+ * The apex domain is untouched, so adenleabiodun.com keeps serving the
+ * portfolio exactly as before.
+ */
+const AURA_HOSTS = new Set(["aura.adenleabiodun.com", "aura.localhost"]);
+
+export function middleware(request: NextRequest) {
+  const host = (request.headers.get("host") ?? "")
+    .split(":")[0]
+    .toLowerCase();
+
+  if (!AURA_HOSTS.has(host)) return NextResponse.next();
+
+  const { pathname } = request.nextUrl;
+
+  // Already inside the Aura tree, or a framework asset: leave it alone.
+  if (
+    pathname === "/aura" ||
+    pathname.startsWith("/aura/") ||
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/api")
+  ) {
+    return NextResponse.next();
+  }
+
+  const url = request.nextUrl.clone();
+  url.pathname = pathname === "/" ? "/aura" : `/aura${pathname}`;
+  return NextResponse.rewrite(url);
+}
+
+export const config = {
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+};

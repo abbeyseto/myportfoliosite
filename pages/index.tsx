@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import type { GetStaticProps, InferGetStaticPropsType } from "next";
 import { HomeIcon } from "@heroicons/react/24/solid";
 import Header from "../components/Header";
@@ -36,6 +37,17 @@ export default function Home({
   const testimonials = content.testimonials ?? [];
   const writings = content.writings ?? [];
 
+  // The button used to sit over the hero nav on short viewports. It now only
+  // appears once the hero has scrolled away.
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 640);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <main id="top" className="theme-shell">
       <Head>
@@ -61,7 +73,11 @@ export default function Home({
       <InfiniteScrollLogos companies={content.companies} />
       <ContactMe pageInfo={content.pageInfo} />
 
-      <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2">
+      <div
+        className={`fixed bottom-5 left-1/2 z-40 -translate-x-1/2 transition-opacity duration-300 ${
+          showTop ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
         <Link
           href="#top"
           aria-label="Back to top"

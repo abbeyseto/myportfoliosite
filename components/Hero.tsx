@@ -15,6 +15,7 @@ const navItems = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Aura", href: "/aura" },
   { label: "Modelomics", href: "/modelomics" },
 ];
 
@@ -58,7 +59,7 @@ export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
           </div>
 
           <h1 className="mx-auto mt-10 max-w-5xl text-4xl font-semibold leading-[0.96] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Building solutions that drive growth.
+            I build product systems that hold up under real use.
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-stone-300 sm:text-base">
@@ -66,11 +67,26 @@ export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/aura"
+              className="rounded-full bg-[#cc343d] px-6 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-white transition hover:bg-[#b32a33]"
+            >
+              See Aura
+            </Link>
+            <Link
+              href="#contact"
+              className="rounded-full border border-white/25 px-6 py-3 text-[0.72rem] uppercase tracking-[0.3em] text-stone-200 transition hover:border-white/60 hover:text-white"
+            >
+              Get in touch
+            </Link>
+          </div>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2">
             {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="rounded-full border border-white/20 px-5 py-3 text-[0.72rem] uppercase tracking-[0.35em] text-stone-200 transition hover:border-[#6f9f98]/80 hover:text-white"
+                className="text-[0.68rem] uppercase tracking-[0.32em] text-stone-400 transition hover:text-white"
               >
                 {item.label}
               </Link>
