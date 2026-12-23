@@ -18,7 +18,15 @@ const navItems = [
 ];
 
 export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
-  const portraitUrl = pageInfo.heroImage ? urlFor(pageInfo.heroImage).url() : "";
+  const portraitUrl = pageInfo.heroImage
+    ? urlFor(pageInfo.heroImage)
+        .width(1200)
+        .height(1500)
+        .fit("crop")
+        .quality(90)
+        .auto("format")
+        .url()
+    : "";
   const spotlight = whatIDo.slice(0, 3).map((item) => item.title);
 
   return (
@@ -36,10 +44,27 @@ export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
           </h1>
 
           <p className="pf-lede">
-            Scalable platforms, AI-powered systems and the product
-            infrastructure around them, so teams move from idea to execution
-            with less friction and fewer surprises.
+            I design and ship the systems teams actually run on: the data model,
+            the interfaces, the AI layer and the operational edges around them.
+            Most of my work sits where a product has outgrown its first
+            architecture and has to keep serving users while it changes.
           </p>
+
+          <dl className="pf-metrics">
+            {(pageInfo.metrics && pageInfo.metrics.length > 0
+              ? pageInfo.metrics
+              : [
+                  { value: "End to end", label: "Discovery to production" },
+                  { value: "AI + platform", label: "Systems, not prototypes" },
+                  { value: "Ships", label: "Aura, live on Android" },
+                ]
+            ).map((metric) => (
+              <div key={metric.label}>
+                <dt>{metric.value}</dt>
+                <dd>{metric.label}</dd>
+              </div>
+            ))}
+          </dl>
 
           <div className="pf-actions">
             <Link href="#projects" className="pf-btn pf-btn-solid">
