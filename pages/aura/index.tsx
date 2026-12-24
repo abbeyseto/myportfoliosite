@@ -34,7 +34,7 @@ export default function AuraHome({ base }: { base: string }) {
     >
       <section className="aura-hero">
         <div className="aura-wrap py-20 sm:py-28">
-          <span className="aura-chip">Android · offline first</span>
+          <span className="aura-chip">Offline first · private by default</span>
           <h1 className="mt-7 max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
             The place your intentions survive until you keep them.
           </h1>
@@ -46,7 +46,7 @@ export default function AuraHome({ base }: { base: string }) {
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               className="aura-button-primary"
-              href="mailto:adenleabbey@gmail.com?subject=Aura%20early%20access"
+              href="mailto:hi@adenleabiodun.com?subject=Aura%20early%20access"
             >
               Request early access
             </a>
@@ -55,7 +55,7 @@ export default function AuraHome({ base }: { base: string }) {
             </Link>
           </div>
           <p className="mt-6 text-sm text-[#c9b6e0]">
-            Android release in preparation. No account needed to start.
+            Android first, with iOS to follow. No account needed to start.
           </p>
         </div>
       </section>
@@ -148,12 +148,12 @@ export default function AuraHome({ base }: { base: string }) {
               Questions, or a data request?
             </h2>
             <p className="mt-1 text-sm text-[#665a73]">
-              Write to adenleabbey@gmail.com and you will get a reply.
+              Write to hi@adenleabiodun.com and you will get a reply.
             </p>
           </div>
           <a
             className="aura-button-primary"
-            href="mailto:adenleabbey@gmail.com"
+            href="mailto:hi@adenleabiodun.com"
           >
             Get in touch
           </a>

@@ -13,7 +13,7 @@ const KEYWORDS = [
 ];
 
 const FACTS = [
-  { value: "Android", label: "First platform" },
+  { value: "Cross-platform", label: "Android first, iOS next" },
   { value: "Local", label: "Planner storage" },
   { value: "Opt-in", label: "Cloud sync" },
 ];
@@ -26,7 +26,7 @@ export default function AuraSection() {
           eyebrow="Product"
           index="08"
           title="Aura, the planner I built because the existing ones nag."
-          description="An offline-first planner for Android. Capture in two seconds, get reminders that actually arrive, and keep the data on the device unless you choose to sync it."
+          description="An offline-first planner, Android first with iOS to follow. Capture in two seconds, get reminders that actually arrive, and keep the data on the device unless you choose to sync it."
         />
 
         <motion.div

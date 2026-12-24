@@ -56,7 +56,7 @@ export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
               : [
                   { value: "End to end", label: "Discovery to production" },
                   { value: "AI + platform", label: "Systems, not prototypes" },
-                  { value: "Ships", label: "Aura, live on Android" },
+                  { value: "Ships", label: "Aura, live on Android first" },
                 ]
             ).map((metric) => (
               <div key={metric.label}>
@@ -129,7 +129,7 @@ export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
             </div>
             <div>
               <dt>Contact</dt>
-              <dd>{pageInfo.email || "adenleabbey@gmail.com"}</dd>
+              <dd>{pageInfo.email || "hi@adenleabiodun.com"}</dd>
             </div>
           </dl>
         </motion.aside>

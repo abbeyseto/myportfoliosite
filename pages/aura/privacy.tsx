@@ -20,7 +20,7 @@ export default function AuraPrivacy({ base }: { base: string }) {
           Your planner stays on your device
         </h1>
         <p className="mt-4 text-sm text-[#665a73]">
-          Effective {EFFECTIVE} · Applies to the Aura Android application and
+          Effective {EFFECTIVE} · Applies to the Aura application and
           this website.
         </p>
 
@@ -38,7 +38,7 @@ export default function AuraPrivacy({ base }: { base: string }) {
           <p>
             Aura is built and operated by Adenle Abiodun, an individual
             developer. For any privacy question or request, write to{" "}
-            <a href="mailto:adenleabbey@gmail.com">adenleabbey@gmail.com</a>.
+            <a href="mailto:hi@adenleabiodun.com">hi@adenleabiodun.com</a>.
           </p>
 
           <h2>2. What is stored on your device</h2>
@@ -46,10 +46,10 @@ export default function AuraPrivacy({ base }: { base: string }) {
             Your tasks, routines, appointments, saved thoughts, reflections and
             settings are written to a file inside the app&apos;s private storage.
             That file is encrypted, and the encryption key is held in the
-            platform keystore (Android Keystore), not in the file itself.
+            platform keystore (the Android Keystore on Android, the Keychain on iOS), not in the file itself.
           </p>
           <p>
-            Because the key lives in the keystore, Android cloud backup is
+            Because the key lives in the keystore, platform cloud backup is
             disabled for Aura. A restored copy of the encrypted file would be
             unreadable without the key, so Aura offers its own encrypted export
             and restore instead. You control that file and where it goes.
@@ -155,7 +155,7 @@ export default function AuraPrivacy({ base }: { base: string }) {
 
           <h2>11. Contact</h2>
           <p>
-            <a href="mailto:adenleabbey@gmail.com">adenleabbey@gmail.com</a>
+            <a href="mailto:hi@adenleabiodun.com">hi@adenleabiodun.com</a>
           </p>
         </div>
       </div>

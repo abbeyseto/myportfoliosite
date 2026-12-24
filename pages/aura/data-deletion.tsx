@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: "Ask by email",
-    body: "Write to adenleabbey@gmail.com from the Google account you signed in with, with the subject “Aura data deletion”. The request is actioned within 30 days, and you will get a confirmation when it is done.",
+    body: "Write to hi@adenleabiodun.com from the Google account you signed in with, with the subject “Aura data deletion”. The request is actioned within 30 days, and you will get a confirmation when it is done.",
   },
 ];
 
@@ -94,7 +94,7 @@ export default function AuraDataDeletion({ base }: { base: string }) {
 
           <h2>Need help?</h2>
           <p>
-            Email <a href="mailto:adenleabbey@gmail.com">adenleabbey@gmail.com</a>{" "}
+            Email <a href="mailto:hi@adenleabiodun.com">hi@adenleabiodun.com</a>{" "}
             and you will get a reply. See also the{" "}
             <Link href={auraHref(base, "/privacy")}>privacy policy</Link>.
           </p>

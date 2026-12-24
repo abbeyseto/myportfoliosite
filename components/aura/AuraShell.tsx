@@ -115,10 +115,10 @@ export default function AuraShell({
               Delete your data
             </Link>
             <a
-              href="mailto:adenleabbey@gmail.com"
+              href="mailto:hi@adenleabiodun.com"
               className="text-[#432078] hover:underline"
             >
-              adenleabbey@gmail.com
+              hi@adenleabiodun.com
             </a>
           </div>
         </div>

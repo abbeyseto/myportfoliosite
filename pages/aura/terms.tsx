@@ -20,7 +20,7 @@ export default function AuraTerms({ base }: { base: string }) {
           The agreement between you and Aura
         </h1>
         <p className="mt-4 text-sm text-[#665a73]">
-          Effective {EFFECTIVE} · Applies to the Aura Android application and this
+          Effective {EFFECTIVE} · Applies to the Aura application and this
           website.
         </p>
 
@@ -35,7 +35,7 @@ export default function AuraTerms({ base }: { base: string }) {
 
           <h2>1. What Aura is</h2>
           <p>
-            Aura is a personal planning application for Android. It records tasks,
+            Aura is a personal planning application. It records tasks,
             routines, appointments and notes, reminds you about them, and can
             optionally sync them to your own Google account. It is a tool for
             organising your own intentions. It is not a medical device, a
@@ -61,7 +61,7 @@ export default function AuraTerms({ base }: { base: string }) {
 
           <h2>4. Reminders are not guaranteed</h2>
           <p>
-            Aura schedules reminders using Android exact alarms and, where you
+            Aura schedules reminders using the platform's exact alarm APIs and, where you
             grant it, full-screen alerts. Delivery still depends on your device:
             battery optimisation, manufacturer restrictions, Do Not Disturb, and
             revoked permissions can all delay or suppress a reminder. Do not rely
@@ -133,7 +133,7 @@ export default function AuraTerms({ base }: { base: string }) {
 
           <h2>12. Contact</h2>
           <p>
-            <a href="mailto:adenleabbey@gmail.com">adenleabbey@gmail.com</a>
+            <a href="mailto:hi@adenleabiodun.com">hi@adenleabiodun.com</a>
           </p>
           <p>
             See also the <Link href={auraHref(base, "/privacy")}>privacy policy</Link> and the{" "}
