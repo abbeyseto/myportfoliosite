@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { CONTACT_EMAIL } from "../lib/contact";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faGlobe } from "@fortawesome/free-solid-svg-icons";
@@ -28,7 +29,7 @@ export default function ContactMe({ pageInfo }: Readonly<Props>) {
   useEffect(() => {
     setSuccessMessage("");
     setFailureMessage("");
-  }, [pageInfo.email]);
+  }, [CONTACT_EMAIL]);
 
   const onSubmit: SubmitHandler<Inputs> = async (formData) => {
     setSubmitting(true);
@@ -48,7 +49,7 @@ export default function ContactMe({ pageInfo }: Readonly<Props>) {
 </body>
 </html>`;
 
-    const emailStatus: any = await sendEmail(pageInfo.email, formData.subject, formData.message, html);
+    const emailStatus: any = await sendEmail(CONTACT_EMAIL, formData.subject, formData.message, html);
 
     if (emailStatus?.message?.includes("success")) {
       setSuccessMessage(emailStatus.message);
@@ -72,7 +73,7 @@ export default function ContactMe({ pageInfo }: Readonly<Props>) {
 
         <div className="surface-card rounded-[2rem] p-6 backdrop-blur-sm">
           <div className="grid gap-4 sm:grid-cols-2">
-            <ContactRow icon={faEnvelope} label="Email" value={pageInfo.email} href={`mailto:${pageInfo.email}`} />
+            <ContactRow icon={faEnvelope} label="Email" value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} />
             <ContactRow icon={faGlobe} label="Availability" value="Remote, worldwide" />
           </div>
 

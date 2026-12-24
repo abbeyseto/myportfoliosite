@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CONTACT_EMAIL } from "../lib/contact";
 import React from "react";
 import { motion } from "framer-motion";
 import type { PageInfo } from "../typings";
@@ -80,7 +81,7 @@ export default function About({ pageInfo }: Readonly<Props>) {
                 <p className="text-[0.58rem] uppercase tracking-[0.4em] text-stone-500">
                   Contact
                 </p>
-                <p className="mt-2 text-sm text-white">{pageInfo.email}</p>
+                <p className="mt-2 text-sm text-white">{CONTACT_EMAIL}</p>
               </div>
             </div>
           </div>
