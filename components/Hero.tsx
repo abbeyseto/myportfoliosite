@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import type { PageInfo, WhatIDo } from "../typings";
 import { urlFor } from "../sanity";
+import { CONTACT_EMAIL } from "../lib/contact";
 
 type Props = {
   pageInfo: PageInfo;
@@ -129,7 +130,7 @@ export default function Hero({ pageInfo, whatIDo }: Readonly<Props>) {
             </div>
             <div>
               <dt>Contact</dt>
-              <dd>{pageInfo.email || "hi@adenleabiodun.com"}</dd>
+              <dd>{CONTACT_EMAIL}</dd>
             </div>
           </dl>
         </motion.aside>
