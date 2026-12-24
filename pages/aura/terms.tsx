@@ -61,7 +61,7 @@ export default function AuraTerms({ base }: { base: string }) {
 
           <h2>4. Reminders are not guaranteed</h2>
           <p>
-            Aura schedules reminders using the platform's exact alarm APIs and, where you
+            Aura schedules reminders using the platform&apos;s exact alarm APIs and, where you
             grant it, full-screen alerts. Delivery still depends on your device:
             battery optimisation, manufacturer restrictions, Do Not Disturb, and
             revoked permissions can all delay or suppress a reminder. Do not rely
